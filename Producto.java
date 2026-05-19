@@ -1,3 +1,5 @@
+import java.io.Serializable;
+
 /**
  * Clase que representa un Producto dentro del sistema.
  * Contiene información sobre el nombre y el precio, aplicando reglas de
@@ -5,7 +7,7 @@
  * * @author Anass
  * @version 1.0
  */
-public class Producto {
+public class Producto implements Serializable {
 
     /** Nombre identificativo del producto */
     private String nombre;

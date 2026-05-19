@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -8,7 +9,7 @@ import java.util.Date;
  * * @author Anass
  * @version 1.0
  */
-public class Cliente {
+public class Cliente implements Serializable {
     /** Nombre de pila del cliente */
     private String nombre;
     /** Apellidos del cliente */

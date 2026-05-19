@@ -1,3 +1,4 @@
+import java.io.*;
 import java.util.Date;
 import java.util.Scanner;
 
@@ -8,7 +9,7 @@ import java.util.Scanner;
  * * @author Anass
  * @version 1.0
  */
-public class GestionPedidos {
+public class GestionPedidos  implements Serializable {
 
     /** * Uso de HashMap: Se elige para indexar clientes por su teléfono.
      * Garantiza que no existan teléfonos duplicados y permite una búsqueda
@@ -38,6 +39,90 @@ public class GestionPedidos {
         catalogoProductos.put("PIZZA", new Producto("PIZZA", 4.50));
     }
 
+    public void guardarDatos(String nombreFichero) {
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+
+        try {
+            // Abrimos los flujos
+            fos = new FileOutputStream(nombreFichero);
+            oos = new ObjectOutputStream(fos);
+
+            // Escribimos las colecciones en el fichero
+            oos.writeObject(listaClientes);
+            oos.writeObject(catalogoProductos);
+
+            System.out.println("-> DATOS GUARDADOS CORRECTAMENTE EN: " + nombreFichero);
+
+        } catch (FileNotFoundException e) {
+            System.out.println("ERROR : No se encontró o no se pudo crear el fichero.");
+        } catch (IOException e) {
+            System.out.println("ERROR DE ESTRUCTURA: Fallo al escribir los datos. " + e.getMessage());
+        } finally {
+            // Bloque finally obligatorio del libro para cerrar los flujos a mano
+            try {
+                if (oos != null) {
+                    oos.close();
+                }
+                if (fos != null) {
+                    fos.close();
+                }
+            } catch (IOException e) {
+                System.out.println("Error al cerrar los flujos.");
+            }
+        }
+    }
+
+    /**
+     * Recupera los datos desde un fichero.
+     */
+
+    public void recuperarDatos(String nombreFichero) {
+        File f = new File(nombreFichero);
+
+
+        if (!f.exists()) {
+            System.out.println("AVISO: El fichero '" + nombreFichero + "' no existe. Iniciando con datos de prueba...");
+            return;
+        }
+
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+
+        try {
+            fis = new FileInputStream(nombreFichero);
+            ois = new ObjectInputStream(fis);
+
+            // Leemos y restauramos el estado de las colecciones
+            listaClientes = (java.util.HashMap<String, Cliente>) ois.readObject();
+            catalogoProductos = (java.util.TreeMap<String, Producto>) ois.readObject();
+
+            System.out.println("-> DATOS RECUPERADOS EXITOSAMENTE DESDE: " + nombreFichero);
+
+        } catch (FileNotFoundException e) {
+            System.out.println("ERROR: El fichero desapareció durante la lectura.");
+        } catch (ClassNotFoundException e) {
+            System.out.println("ERROR DE CLASE: Los objetos del fichero no son compatibles.");
+        } catch (IOException e) {
+            System.out.println("ERROR : Fallo de lectura o fichero dañado.");
+        } finally {
+            // Cierre manual obligatorio
+            try {
+                if (ois != null) {
+                    ois.close();
+                }
+                if (fis != null) {
+                    fis.close();
+                }
+            } catch (IOException e) {
+                System.out.println("Error  al cerrar los flujos de lectura.");
+            }
+        }
+    }
+}
+
+
+
     /**
      * Punto de entrada de la aplicación.
      * Controla el bucle principal de la interfaz de consola, la validación
@@ -60,7 +145,7 @@ public class GestionPedidos {
 
             String leido = sc.nextLine().trim();
 
-            /**
+            /*
              * BÚSQUEDA DEL CLIENTE
              * Se verifica si el teléfono introducido existe como llave en el HashMap.
              */
@@ -68,7 +153,7 @@ public class GestionPedidos {
                 Cliente clienteActual = gestion.listaClientes.get(leido);
                 Pedido miPedido = clienteActual.realizarPedido();
 
-                /**
+                /*
                  * CONVERSIÓN DE COLECCIÓN
                  * Pasamos los valores del TreeMap a un ArrayList para permitir al usuario
                  * seleccionar productos mediante un índice numérico (1, 2, 3...).
@@ -116,7 +201,7 @@ public class GestionPedidos {
                             // Redondeo a dos decimales para evitar errores de precisión en tipos double
                             cambio = Math.round(cambio * 100.0) / 100.0;
 
-                            /**
+                            /*
                              * ALGORITMO DE DESGLOSE DE CAMBIO POR RESTAS SUCESIVAS
                              * Se utiliza una variable auxiliar para ir restando el valor de los
                              * billetes/monedas sin perder el dato del cambio original.
@@ -125,7 +210,7 @@ public class GestionPedidos {
                             System.out.println("******************");
                             int[] v = {50, 20, 10, 5, 1};
 
-                            /**
+                            /*
                              * Se utiliza una variable nueva para realizar el desglose de billetes
                              * sin modificar el valor original del cambio
                              */

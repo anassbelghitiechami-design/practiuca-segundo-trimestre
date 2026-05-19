@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.Date;
 import java.util.Scanner;
 
@@ -8,7 +9,7 @@ import java.util.Scanner;
  * * @author Anass
  * @version 1.0
  */
-public class PasarelaDePago {
+public class PasarelaDePago implements Serializable {
     /** Cantidad pendiente de cobro */
     private double importe;
     /** Identificador único de la transacción basado en marca de tiempo */

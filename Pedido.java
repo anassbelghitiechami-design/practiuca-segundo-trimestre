@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Scanner;
@@ -9,7 +10,7 @@ import java.util.Scanner;
  * * @author Anass
  * @version 1.0
  */
-public class Pedido {
+public class Pedido implements Serializable {
     /** Cliente que realiza el pedido */
     private Cliente cliente;
     /** Fecha y hora exacta en la que se finaliza el pago */
